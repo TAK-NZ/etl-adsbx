@@ -2,7 +2,7 @@
     "name": "etl-adsbx",
     "type": "module",
     "prviate": true,
-    "version": "1.4.2",
+    "version": "1.4.3",
     "description": "ETL for ADS-B data from ADSBExchange API",
     "main": "index.js",
     "scripts": {
@@ -18,14 +18,14 @@
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@types/geojson": "^7946.0.16",
-        "eslint": "^10.9.0",
+        "eslint": "^10.16.0",
         "ts-node": "^10.9.2",
-        "tsx": "^4.23.13",
+        "tsx": "^4.23.15",
         "typescript": "^6.0.3",
-        "typescript-eslint": "^8.67.0"
+        "typescript-eslint": "^8.75.0"
     },
     "dependencies": {
         "@sinclair/typebox": "^0.34.52",
-        "@tak-ps/etl": "^11.4.0"
+        "@tak-ps/etl": "^11.4.1"
     }
 }
