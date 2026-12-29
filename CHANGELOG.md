@@ -10,6 +10,9 @@
 
 ## Version History
 
+### v1.4.4
+- :bug: Leave `speed` and `course` out when the aircraft does not report them. They were sent as `NaN`, which CloudTAK reads as 0. Newer versions of `@tak-ps/node-cot` in CloudTAK write a 0 to the CoT, so those aircraft would have shown as stopped and heading north
+
 ### v1.4.3
 - :bug: Submit features with the `default` Output schema, so CloudTAK can style them with the layer's Field Mappings. Without a `schema`, `@tak-ps/etl` posts to the legacy `/layer/<id>/cot` endpoint, which only applies the layer's legacy Styles and ignores its Mappings. The task publishes a single unnamed Output schema, which `@tak-ps/etl` exposes as `default`. Includes the empty submissions sent when there is nothing to send
 - :rocket: No Mapping is needed: features without a matching Mapping are delivered as CoT exactly as this task builds them, so a layer that does not use Styles or Mappings sees no change. Define Mappings (schema `default`, destination `CoreFeature`) to adjust styling from CloudTAK

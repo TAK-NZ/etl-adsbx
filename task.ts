@@ -460,6 +460,18 @@ const ADSBResponse = Type.Object({
 // does not is posted to the legacy /cot endpoint, which only applies the layer's legacy Styles
 export const OUTPUT_SCHEMA_ID = 'default';
 
+/**
+ * `speed` (m/s) and `course` (degrees) of an aircraft.
+ * An unknown value is left out. CloudTAK reads `null` (which is how `NaN` is sent) as 0,
+ * and a 0 is drawn as due north or stopped.
+ */
+export function trackProperties(gs?: number, track?: number): { speed?: number; course?: number } {
+    return {
+        ...(Number.isFinite(gs) ? { speed: Number(gs) * KNOTS_TO_MPS } : {}),
+        ...(Number.isFinite(track) ? { course: Number(track) } : {})
+    };
+}
+
 export default class Task extends ETL {
     static name = 'etl-adsbx'
     static flow = [ DataFlowType.Incoming ];
@@ -746,8 +758,8 @@ export default class Task extends ETL {
                 time: Date;
                 start: Date;
                 stale: number;
-                speed: number;
-                course: number;
+                speed?: number;
+                course?: number;
                 metadata: typeof ac;
                 remarks: string;
                 detail?: { alert: string };
@@ -804,8 +816,7 @@ export default class Task extends ETL {
                 time: new Date(Date.now() - (ac.seen_pos * 1000)),
                 start: new Date(Date.now() - (ac.seen_pos * 1000)),
                 stale: DEFAULT_COT_STALE_MS,
-                speed: (typeof ac.gs === 'number' ? ac.gs * KNOTS_TO_MPS : Number.NaN), // Use NaN for unknown speed per CoT spec
-                course: (typeof ac.track === 'number' ? ac.track : UNKNOWN_COURSE), // Use NaN for unknown course per CoT spec
+                ...trackProperties(ac.gs, ac.track),
                 metadata: ac,
                 remarks: buildRemarks(ac)
             };
@@ -962,8 +973,8 @@ export default class Task extends ETL {
                     time: Date;
                     start: Date;
                     stale: number;
-                    speed: number;
-                    course: number;
+                    speed?: number;
+                    course?: number;
                     metadata: typeof ac;
                     remarks: string;
                     detail?: { alert: string };
@@ -1015,8 +1026,7 @@ export default class Task extends ETL {
                     time: new Date(Date.now() - ((ac.seen_pos || 0) * 1000)),
                     start: new Date(Date.now() - ((ac.seen_pos || 0) * 1000)),
                     stale: DEFAULT_COT_STALE_MS,
-                    speed: (typeof ac.gs === 'number' ? ac.gs * KNOTS_TO_MPS : Number.NaN),
-                    course: (typeof ac.track === 'number' ? ac.track : UNKNOWN_COURSE),
+                    ...trackProperties(ac.gs, ac.track),
                     metadata: ac,
                     remarks: buildRemarks(ac)
                 };
