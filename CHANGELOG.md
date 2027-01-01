@@ -12,6 +12,7 @@
 ### v1.4.5
 - :arrow_up: Update `@tak-ps/node-cot` to 14.69.0, the latest release. It comes in through `@tak-ps/etl` 11.6.0, which is the latest release and already resolved to this version, so the lockfile did not change for it. All other dependencies were already on their latest versions. `typescript` stays on 6.0.3, as `typescript-eslint` requires below 6.1.0. `npm audit` reports 0 vulnerabilities
 - :arrow_up: Major version bump in this release: Node.js 24 to 26 (Docker base image `public.ecr.aws/lambda/nodejs:26` and `node-version` 26 in the GitHub workflows, `engines` still `>= 24`). The GitHub Actions were already at their latest major versions
+- :pencil2: Update the licence notice in the README
 
 ### v1.4.4
 - :bug: Leave `speed` and `course` out when the aircraft does not report them. They were sent as `NaN`, which CloudTAK reads as 0. Newer versions of `@tak-ps/node-cot` in CloudTAK write a 0 to the CoT, so those aircraft would have shown as stopped and heading north
